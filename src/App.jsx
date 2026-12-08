@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Search, SlidersHorizontal, X, Sparkles } from 'lucide-react';
 import Header from './components/Header';
 import ProductCard from './components/ProductCard';
@@ -17,6 +17,17 @@ function App() {
   const [showFilters, setShowFilters] = useState(false);
   const [page, setPage] = useState('Home');
   const { saved } = useStore();
+  const transitionKey = `${page}-${active}-${selected?.id ?? 'none'}`;
+  const previousTransitionKey = useRef(transitionKey);
+  const [liquidTransition, setLiquidTransition] = useState(false);
+
+  useEffect(() => {
+    if (previousTransitionKey.current === transitionKey) return;
+    previousTransitionKey.current = transitionKey;
+    setLiquidTransition(true);
+    const timer = window.setTimeout(() => setLiquidTransition(false), 900);
+    return () => window.clearTimeout(timer);
+  }, [transitionKey]);
 
   useEffect(() => {
     const nodes = document.querySelectorAll('.folio-home section, .folio-footer');
@@ -64,6 +75,13 @@ function App() {
   const goToCollection = () => document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
 
   return <>
+    <svg className="figure-liquid-defs" aria-hidden="true" focusable="false">
+      <filter id="figure-liquid-distortion" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.035" numOctaves="2" seed="8" />
+        <feDisplacementMap in="SourceGraphic" scale="68" />
+      </filter>
+    </svg>
+    {liquidTransition && <div className="figure-liquid-wipe" aria-hidden="true" />}
     <Header onNavigate={navigate} active={active} />
     {page === 'Bag' ? <Bag onBack={() => { setPage('Home'); setActive('New arrivals'); }} /> : page === 'Login' || page === 'Signup' ? <AuthPage initialMode={page === 'Signup' ? 'signup' : 'login'} onModeChange={mode => setPage(mode === 'signup' ? 'Signup' : 'Login')} onBack={() => setPage('Home')} /> : <>
       <main className="folio-home">
