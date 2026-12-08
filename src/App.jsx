@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Search, SlidersHorizontal, X, Sparkles } from 'lucide-react';
 import Header from './components/Header';
 import ProductCard from './components/ProductCard';
@@ -16,6 +16,24 @@ function App() {
   const [showFilters, setShowFilters] = useState(false);
   const [page, setPage] = useState('Home');
   const { saved } = useStore();
+
+  useEffect(() => {
+    const nodes = document.querySelectorAll('.folio-home section, .folio-footer');
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(node => node.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, [page]);
 
   const visible = useMemo(() => {
     let list = [...products];
