@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useMemo, useState } from 'react';
 const StoreContext = createContext(null);
 export function StoreProvider({children}) {
  const [cart,setCart] = useState([]); const [saved,setSaved] = useState([]);
