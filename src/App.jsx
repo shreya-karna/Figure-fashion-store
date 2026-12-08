@@ -4,6 +4,7 @@ import Header from './components/Header';
 import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
 import Bag from './pages/Bag';
+import AuthPage from './pages/AuthPage';
 import { products } from './data/products';
 import { useStore } from './context/StoreContext';
 
@@ -64,7 +65,7 @@ function App() {
 
   return <>
     <Header onNavigate={navigate} active={active} />
-    {page === 'Bag' ? <Bag onBack={() => { setPage('Home'); setActive('New arrivals'); }} /> : <>
+    {page === 'Bag' ? <Bag onBack={() => { setPage('Home'); setActive('New arrivals'); }} /> : page === 'Login' || page === 'Signup' ? <AuthPage initialMode={page === 'Signup' ? 'signup' : 'login'} onModeChange={mode => setPage(mode === 'signup' ? 'Signup' : 'Login')} onBack={() => setPage('Home')} /> : <>
       <main className="folio-home">
         <section className="folio-hero">
           <img className="folio-hero-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2400&q=90" alt="A fashion portrait in soft natural light" />
