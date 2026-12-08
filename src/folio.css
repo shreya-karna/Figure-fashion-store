@@ -136,3 +136,10 @@ html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-f
 @media(max-width:680px){.folio-home section{transform:translateY(14px)}.folio-hero-copy{animation:figure-mobile-copy-in 1s .2s both}.folio-hero-image{animation:figure-image-settle 1.8s both}}
 @keyframes figure-mobile-copy-in{from{opacity:0;transform:translateY(-30%)}to{opacity:1;transform:translateY(-40%)}}
 @media(prefers-reduced-motion:reduce){.folio-home section,.folio-footer,.folio-hero-copy,.folio-hero-top,.folio-hero-bottom,.folio-hero-image,.folio-product-wrap{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+
+
+/* FIGURE liquid editorial page transitions */
+.figure-liquid-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.figure-liquid-wipe{position:fixed;z-index:9999;inset:-8%;pointer-events:none;background:radial-gradient(ellipse at 48% 44%,#f6f1e8 0%,#eeeae1 48%,#d9d0c1 100%);filter:url(#figure-liquid-distortion);clip-path:ellipse(0% 0% at 50% 50%);animation:figure-liquid-reveal .9s cubic-bezier(.72,0,.24,1) both}
+@keyframes figure-liquid-reveal{0%{clip-path:ellipse(0% 0% at 50% 50%);opacity:1}42%{clip-path:ellipse(78% 92% at 50% 50%);opacity:1}72%{clip-path:ellipse(115% 130% at 50% 50%);opacity:.98}100%{clip-path:ellipse(145% 160% at 50% 50%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.figure-liquid-wipe{display:none!important;animation:none!important}}
