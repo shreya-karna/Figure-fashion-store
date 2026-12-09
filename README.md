@@ -7,9 +7,9 @@ A responsive fashion-commerce storefront concept built with React and Vite. The 
 - Responsive editorial homepage and category collections
 - Product search, category navigation, filtering, and sorting
 - Product quick-view modal with size selection
-- Wishlist saved in React state
-- Shopping bag with quantity controls and subtotal
-- Newsletter signup interaction (demo only)
+- Wishlist saved between visits with browser storage
+- Shopping bag with size-aware items, quantity controls, subtotal, and browser persistence
+- Newsletter signup confirmation (demo only)
 - Accessible labels, semantic sections, and keyboard focus states
 
 ## Tech stack
@@ -36,9 +36,15 @@ npm run preview
 
 ## Notes
 
-This is a frontend portfolio project. Product data is local and the cart/wishlist are held in client-side state, so they reset on refresh. Checkout, authentication, inventory, and newsletter delivery are intentionally demo interactions and need backend/payment integrations for production use.
+This is a frontend portfolio project. Product data is local. The bag and wishlist are saved in the browser with local storage, so they persist on the same browser but are not synced between devices. Checkout, authentication, inventory, and newsletter delivery are intentionally demo interactions and need backend/payment integrations for production use.
 
 Product and editorial photography is loaded from Unsplash URLs and therefore requires an internet connection.
+
+## Current scope
+
+- Product variants are represented by the selected size in the shopping bag.
+- Newsletter signup displays an on-page confirmation; no email is collected or sent to a service.
+- Checkout is a placeholder and does not process payments.
 
 ## Project structure
 
