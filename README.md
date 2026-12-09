@@ -1,5 +1,7 @@
 # FIGURE — Fashion Store
 
+[![Build check](https://github.com/shreya-karna/Figure-fashion-store/actions/workflows/ci.yml/badge.svg)](https://github.com/shreya-karna/Figure-fashion-store/actions/workflows/ci.yml)
+
 A responsive fashion-commerce storefront concept built with React and Vite. The project focuses on editorial art direction, clear product discovery, and a calm shopping experience across desktop and mobile.
 
 ## Features
