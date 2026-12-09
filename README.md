@@ -42,6 +42,10 @@ This is a frontend portfolio project. Product data is local. The bag and wishlis
 
 Product and editorial photography is loaded from Unsplash URLs and therefore requires an internet connection.
 
+## Automated checks
+
+GitHub Actions runs `npm install` and `npm run build` on pushes and pull requests targeting the main branch.
+
 ## Current scope
 
 - Product variants are represented by the selected size in the shopping bag.
