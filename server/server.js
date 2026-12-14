@@ -49,8 +49,35 @@ app.use((error, _req, res, _next) => {
   return res.status(500).json({ success: false, message: "An unexpected server error occurred." });
 });
 
+let httpServer;
+let isShuttingDown = false;
+
+async function shutdown(signal) {
+  if (isShuttingDown) return;
+  isShuttingDown = true;
+  console.info(signal + " received; shutting down Figure API.");
+
+  try {
+    if (httpServer) {
+      await new Promise((resolve, reject) => {
+        httpServer.close((error) => error ? reject(error) : resolve());
+      });
+    }
+    await mongoose.disconnect();
+    console.info("Figure API shut down cleanly.");
+  } catch (error) {
+    console.error("Error during API shutdown:", error.message);
+    process.exitCode = 1;
+  }
+}
+
+process.once("SIGINT", () => shutdown("SIGINT"));
+process.once("SIGTERM", () => shutdown("SIGTERM"));
+
 connectDatabase()
-  .then(() => app.listen(PORT, () => console.info("Figure API listening on port " + PORT)))
+  .then(() => {
+    httpServer = app.listen(PORT, () => console.info("Figure API listening on port " + PORT));
+  })
   .catch((error) => { console.error("Could not initialize the database:", error.message); process.exit(1); });
 
 export default app;
