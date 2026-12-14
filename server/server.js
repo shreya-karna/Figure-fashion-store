@@ -26,8 +26,14 @@ app.use(cors({ origin: [...allowedOrigins], credentials: false }));
 app.use(express.json({ limit: "10kb", strict: true }));
 
 app.get("/api/health", (_req, res) => {
+  const databaseReady = mongoose.connection.readyState === 1;
   res.set("Cache-Control", "no-store");
-  res.json({ success: true, service: "figure-fashion-store-api", database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" });
+  return res.status(databaseReady ? 200 : 503).json({
+    success: databaseReady,
+    service: "figure-fashion-store-api",
+    status: databaseReady ? "ready" : "not_ready",
+    database: databaseReady ? "connected" : "disconnected"
+  });
 });
 
 app.use("/api/newsletter", rateLimit({
