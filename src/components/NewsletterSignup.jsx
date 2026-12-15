@@ -8,14 +8,24 @@ export default function NewsletterSignup() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!normalizedEmail) {
+      setStatus({ type: "error", message: "Please enter your email address." });
+      return;
+    }
+
     setStatus({ type: "loading", message: "" });
 
     try {
       const result = await apiRequest("/newsletter", {
         method: "POST",
-        body: JSON.stringify({ email })
+        body: JSON.stringify({ email: normalizedEmail })
       });
-      setStatus({ type: "success", message: result.message || "Thanks for subscribing to Figure." });
+      setStatus({
+        type: "success",
+        message: result.message || "Thanks for subscribing to Figure."
+      });
       setEmail("");
     } catch (error) {
       setStatus({
@@ -38,6 +48,7 @@ export default function NewsletterSignup() {
           onChange={(event) => setEmail(event.target.value)}
           required
           maxLength={254}
+          autoComplete="email"
           disabled={status.type === "loading"}
         />
         <button type="submit" disabled={status.type === "loading"}>
