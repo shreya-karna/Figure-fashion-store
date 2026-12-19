@@ -30,6 +30,23 @@ export function StoreProvider({ children }) {
   useEffect(() => writeStored("figure-cart", cart), [cart]);
   useEffect(() => writeStored("figure-saved", saved), [saved]);
 
+  // The storage event fires in other tabs, keeping the bag and wishlist in sync.
+  useEffect(() => {
+    function syncStore(event) {
+      if (event.key === "figure-cart") {
+        setCart(readStored("figure-cart"));
+      } else if (event.key === "figure-saved") {
+        setSaved(readStored("figure-saved"));
+      } else if (event.key === null) {
+        setCart([]);
+        setSaved([]);
+      }
+    }
+
+    window.addEventListener("storage", syncStore);
+    return () => window.removeEventListener("storage", syncStore);
+  }, []);
+
   const addToCart = (product) => {
     if (!product || product.id == null) return;
 
