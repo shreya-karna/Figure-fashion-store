@@ -4,6 +4,9 @@ import { useStore } from '../context/StoreContext';
 export default function Bag({ onBack }) {
   const { cart, subtotal, removeFromCart, updateQty } = useStore();
   const itemCount = cart.reduce((count, item) => count + (Number(item.qty) || 0), 0);
+  const freeShippingThreshold = 100;
+  const amountUntilFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
+  const shippingProgress = Math.min(100, (subtotal / freeShippingThreshold) * 100);
 
   return (
     <main className="page-shell bag-page">
@@ -69,8 +72,25 @@ export default function Bag({ onBack }) {
 
           <aside className="order-summary">
             <h2>Order summary</h2>
+            <div className="shipping-progress">
+              <p aria-live="polite">
+                {amountUntilFreeShipping === 0
+                  ? 'You have unlocked complimentary shipping.'
+                  : `You are ${amountUntilFreeShipping.toFixed(2)} away from complimentary shipping.`}
+              </p>
+              <div
+                className="shipping-progress__track"
+                role="progressbar"
+                aria-label="Progress toward complimentary shipping"
+                aria-valuemin={0}
+                aria-valuemax={freeShippingThreshold}
+                aria-valuenow={Math.min(subtotal, freeShippingThreshold)}
+              >
+                <span style={{ width: `${shippingProgress}%` }} />
+              </div>
+            </div>
             <div><span>Subtotal</span><strong>${subtotal.toFixed(2)}</strong></div>
-            <div><span>Shipping</span><span>Calculated at checkout</span></div>
+            <div><span>Shipping</span><span>{amountUntilFreeShipping === 0 ? 'Complimentary' : 'Calculated at checkout'}</span></div>
             <div className="summary-total"><span>Total</span><strong>${subtotal.toFixed(2)}</strong></div>
             <button
               className="primary-button full-button"
