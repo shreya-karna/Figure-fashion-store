@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, Heart } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export default function ProductModal({ product, onClose }) {
   const [size, setSize] = useState('M');
+  const closeButtonRef = useRef(null);
   const { addToCart, saved, toggleSaved } = useStore();
 
   useEffect(() => {
@@ -13,12 +14,41 @@ export default function ProductModal({ product, onClose }) {
   useEffect(() => {
     if (!product) return undefined;
 
+    const previouslyFocused = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const dialog = document.querySelector('.product-modal');
+      const focusable = dialog?.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+    };
   }, [product, onClose]);
 
   if (!product) return null;
@@ -39,7 +69,7 @@ export default function ProductModal({ product, onClose }) {
         aria-labelledby="product-modal-title"
         aria-describedby="product-modal-description"
       >
-        <button className="modal-close" onClick={onClose} aria-label="Close product details">
+        <button ref={closeButtonRef} className="modal-close" type="button" onClick={onClose} aria-label="Close product details">
           <X />
         </button>
         <img src={product.image} alt={product.name} />
@@ -67,6 +97,7 @@ export default function ProductModal({ product, onClose }) {
           </div>
           <button
             className="primary-button full-button"
+            type="button"
             onClick={() => {
               addToCart({ ...product, size });
               onClose();
@@ -76,6 +107,7 @@ export default function ProductModal({ product, onClose }) {
           </button>
           <button
             className="text-button save-modal"
+            type="button"
             onClick={() => toggleSaved(product.id)}
             aria-pressed={isSaved}
           >
