@@ -118,3 +118,11 @@ p{ text-wrap:pretty }
 .footer-bottom button:hover{color:#fff}
 .footer-logo{font-size:27px}
 
+
+
+/* 10 — responsive and accessibility finishing */
+@media(max-width:900px){.site-header{top:0}.hero-copy{max-width:75%}.intro-strip{gap:20px}.intro-strip p{max-width:440px;line-height:1.35}}
+@media(max-width:640px){.site-header{position:sticky;top:0}.hero-shade{background:linear-gradient(90deg,rgba(20,20,18,.58),rgba(20,20,18,.18))}.hero-caption{font-size:7px}.category-tile strong{font-size:20px}.section-heading{align-items:flex-end;gap:12px}.section-subtitle{max-width:260px;line-height:1.6}.product-meta{align-items:flex-start}.product-meta h3{line-height:1.5}.footer-bottom span{font-size:7px}}
+@media(hover:none){.quick-view{opacity:1;transform:none}.category-tile:hover img,.product-card:hover .product-image img{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
