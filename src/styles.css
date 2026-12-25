@@ -79,3 +79,16 @@ p{ text-wrap:pretty }
 .save-button{transition:transform .2s ease,color .2s ease}
 .save-button:hover{transform:scale(1.08);color:var(--accent)}
 
+
+
+/* 07 — product detail dialog */
+.modal-backdrop{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.product-modal{box-shadow:0 24px 80px rgba(20,20,18,.18)}
+.modal-close{display:grid;place-items:center;transition:background .2s ease,transform .2s ease}
+.modal-close:hover{background:#e8e4dc;transform:rotate(90deg)}
+.size-options button{transition:background .18s ease,border-color .18s ease,color .18s ease}
+.size-options button:hover{border-color:var(--accent)}
+.primary-button{transition:background .2s ease,transform .2s ease}
+.primary-button:hover{background:var(--accent);transform:translateY(-1px)}
+.save-modal{margin-top:12px}
+
