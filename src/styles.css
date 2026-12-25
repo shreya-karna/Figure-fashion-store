@@ -41,3 +41,14 @@ p{ text-wrap:pretty }
 .hero-button{transition:background .2s ease,color .2s ease,gap .2s ease}
 .hero-button:hover{background:var(--accent);color:#fff;gap:30px}
 
+
+
+/* 04 — category feature tiles */
+.category-tile{isolation:isolate}
+.category-tile:after{z-index:0;background:linear-gradient(0deg,rgba(20,20,18,.62),rgba(20,20,18,.02) 68%)}
+.category-tile img{filter:saturate(.86)}
+.category-tile span{letter-spacing:.18em}
+.category-tile strong{right:18px;justify-content:space-between;font-size:clamp(19px,2vw,26px)}
+.category-tile strong svg{flex:none;transition:transform .25s ease}
+.category-tile:hover strong svg{transform:translate(4px,-4px)}
+
