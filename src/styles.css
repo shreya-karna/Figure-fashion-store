@@ -52,3 +52,16 @@ p{ text-wrap:pretty }
 .category-tile strong svg{flex:none;transition:transform .25s ease}
 .category-tile:hover strong svg{transform:translate(4px,-4px)}
 
+
+
+/* 05 — collection controls */
+.collection-toolbar{gap:18px}
+.collection-tabs button{transition:color .2s ease,box-shadow .2s ease}
+.collection-tabs button:hover,.tools select:hover,.filter-button:hover{color:var(--accent)}
+.search-box{transition:border-color .2s ease}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box input::placeholder{color:#a19e95}
+.filter-panel button{transition:background .2s ease,color .2s ease,border-color .2s ease}
+.filter-panel button:hover{border-color:var(--ink)}
+.tools select{cursor:pointer}
+
