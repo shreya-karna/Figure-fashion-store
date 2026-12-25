@@ -30,3 +30,14 @@ p{ text-wrap:pretty }
 .wordmark{transition:letter-spacing .25s ease}
 .wordmark:hover{letter-spacing:.29em}
 
+
+
+/* 03 — hero interaction and readability */
+.hero-image{transform:scale(1.001);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero:hover .hero-image{transform:scale(1.025)}
+.hero-shade{background:linear-gradient(90deg,rgba(20,20,18,.62) 0%,rgba(20,20,18,.28) 46%,rgba(20,20,18,.04) 100%)}
+.hero-copy{max-width:540px}
+.hero-copy>p:not(.eyebrow){color:rgba(255,255,255,.9);letter-spacing:.015em}
+.hero-button{transition:background .2s ease,color .2s ease,gap .2s ease}
+.hero-button:hover{background:var(--accent);color:#fff;gap:30px}
+
