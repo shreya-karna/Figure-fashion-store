@@ -65,3 +65,17 @@ p{ text-wrap:pretty }
 .filter-panel button:hover{border-color:var(--ink)}
 .tools select{cursor:pointer}
 
+
+
+/* 06 — product card presentation */
+.product-image{background:#eeece6}
+.product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.product-card:hover .product-image img{filter:saturate(.92)}
+.product-tag{letter-spacing:.08em;text-transform:uppercase}
+.quick-view{transition:opacity .2s ease,transform .2s ease;transform:translateY(5px)}
+.product-card:hover .quick-view{transform:translateY(0)}
+.product-meta h3{transition:color .2s ease}
+.product-card:hover .product-meta h3{color:var(--accent)}
+.save-button{transition:transform .2s ease,color .2s ease}
+.save-button:hover{transform:scale(1.08);color:var(--accent)}
+
