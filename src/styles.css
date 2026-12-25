@@ -92,3 +92,20 @@ p{ text-wrap:pretty }
 .primary-button:hover{background:var(--accent);transform:translateY(-1px)}
 .save-modal{margin-top:12px}
 
+
+
+/* 08 — story and newsletter */
+.manifesto{overflow:hidden}
+.manifesto-image img{transition:transform .8s ease}
+.manifesto:hover .manifesto-image img{transform:scale(1.025)}
+.manifesto-copy{max-width:650px}
+.underlined-button{border-color:#a7a299;transition:color .2s ease,border-color .2s ease,gap .2s ease}
+.underlined-button:hover{color:var(--accent);border-color:var(--accent);gap:22px}
+.newsletter{background:#eeece6}
+.newsletter form{transition:border-color .2s ease}
+.newsletter form:focus-within{border-color:var(--accent)}
+.newsletter form button{transition:color .2s ease}
+.newsletter form button:hover{color:var(--accent)}
+.newsletter-message{font-size:10px;margin:12px auto;max-width:390px}
+.newsletter-message.error{color:#a13f35}.newsletter-message.success{color:#476b50}
+
