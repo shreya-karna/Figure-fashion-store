@@ -9,3 +9,12 @@
 .shipping-progress__track{height:4px;background:#d9d6cd;overflow:hidden}
 .shipping-progress__track span{display:block;height:100%;background:var(--accent);transition:width .25s ease}
 @media(prefers-reduced-motion:reduce){.shipping-progress__track span{transition:none}}
+
+
+/* 01 — editorial design system refinement */
+:root{--paper:#f8f7f3;--ink:#25251f;--muted:#77766f;--line:#e4e1d9;--accent:#a35f45;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;scroll-behavior:smooth}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#d8c1b4;color:#25251f}
+h1,h2,h3{ text-wrap:balance }
+p{ text-wrap:pretty }
+
