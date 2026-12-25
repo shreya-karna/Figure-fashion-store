@@ -109,3 +109,12 @@ p{ text-wrap:pretty }
 .newsletter-message{font-size:10px;margin:12px auto;max-width:390px}
 .newsletter-message.error{color:#a13f35}.newsletter-message.success{color:#476b50}
 
+
+
+/* 09 — footer details */
+.footer-top>div:not(:first-child) button{transition:color .2s ease,transform .2s ease}
+.footer-top>div:not(:first-child) button:hover{color:#fff;transform:translateX(3px)}
+.footer-bottom button{transition:color .2s ease}
+.footer-bottom button:hover{color:#fff}
+.footer-logo{font-size:27px}
+
