@@ -9,3 +9,120 @@
 .shipping-progress__track{height:4px;background:#d9d6cd;overflow:hidden}
 .shipping-progress__track span{display:block;height:100%;background:var(--accent);transition:width .25s ease}
 @media(prefers-reduced-motion:reduce){.shipping-progress__track span{transition:none}}
+
+
+/* 01 — editorial design system refinement */
+:root{--paper:#f8f7f3;--ink:#25251f;--muted:#77766f;--line:#e4e1d9;--accent:#a35f45;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;scroll-behavior:smooth}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#d8c1b4;color:#25251f}
+h1,h2,h3{ text-wrap:balance }
+p{ text-wrap:pretty }
+
+
+
+/* 02 — navigation polish */
+.site-header{position:sticky;top:0;background:rgba(248,247,243,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .25s ease}
+.nav-link{position:relative;transition:color .2s ease}
+.nav-link:after{content:'';position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--accent);transition:right .25s ease}
+.nav-link:hover:after,.nav-link.active:after{right:0}
+.icon-button{transition:transform .2s ease,color .2s ease}
+.icon-button:hover{transform:translateY(-2px);color:var(--accent)}
+.wordmark{transition:letter-spacing .25s ease}
+.wordmark:hover{letter-spacing:.29em}
+
+
+
+/* 03 — hero interaction and readability */
+.hero-image{transform:scale(1.001);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero:hover .hero-image{transform:scale(1.025)}
+.hero-shade{background:linear-gradient(90deg,rgba(20,20,18,.62) 0%,rgba(20,20,18,.28) 46%,rgba(20,20,18,.04) 100%)}
+.hero-copy{max-width:540px}
+.hero-copy>p:not(.eyebrow){color:rgba(255,255,255,.9);letter-spacing:.015em}
+.hero-button{transition:background .2s ease,color .2s ease,gap .2s ease}
+.hero-button:hover{background:var(--accent);color:#fff;gap:30px}
+
+
+
+/* 04 — category feature tiles */
+.category-tile{isolation:isolate}
+.category-tile:after{z-index:0;background:linear-gradient(0deg,rgba(20,20,18,.62),rgba(20,20,18,.02) 68%)}
+.category-tile img{filter:saturate(.86)}
+.category-tile span{letter-spacing:.18em}
+.category-tile strong{right:18px;justify-content:space-between;font-size:clamp(19px,2vw,26px)}
+.category-tile strong svg{flex:none;transition:transform .25s ease}
+.category-tile:hover strong svg{transform:translate(4px,-4px)}
+
+
+
+/* 05 — collection controls */
+.collection-toolbar{gap:18px}
+.collection-tabs button{transition:color .2s ease,box-shadow .2s ease}
+.collection-tabs button:hover,.tools select:hover,.filter-button:hover{color:var(--accent)}
+.search-box{transition:border-color .2s ease}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box input::placeholder{color:#a19e95}
+.filter-panel button{transition:background .2s ease,color .2s ease,border-color .2s ease}
+.filter-panel button:hover{border-color:var(--ink)}
+.tools select{cursor:pointer}
+
+
+
+/* 06 — product card presentation */
+.product-image{background:#eeece6}
+.product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.product-card:hover .product-image img{filter:saturate(.92)}
+.product-tag{letter-spacing:.08em;text-transform:uppercase}
+.quick-view{transition:opacity .2s ease,transform .2s ease;transform:translateY(5px)}
+.product-card:hover .quick-view{transform:translateY(0)}
+.product-meta h3{transition:color .2s ease}
+.product-card:hover .product-meta h3{color:var(--accent)}
+.save-button{transition:transform .2s ease,color .2s ease}
+.save-button:hover{transform:scale(1.08);color:var(--accent)}
+
+
+
+/* 07 — product detail dialog */
+.modal-backdrop{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.product-modal{box-shadow:0 24px 80px rgba(20,20,18,.18)}
+.modal-close{display:grid;place-items:center;transition:background .2s ease,transform .2s ease}
+.modal-close:hover{background:#e8e4dc;transform:rotate(90deg)}
+.size-options button{transition:background .18s ease,border-color .18s ease,color .18s ease}
+.size-options button:hover{border-color:var(--accent)}
+.primary-button{transition:background .2s ease,transform .2s ease}
+.primary-button:hover{background:var(--accent);transform:translateY(-1px)}
+.save-modal{margin-top:12px}
+
+
+
+/* 08 — story and newsletter */
+.manifesto{overflow:hidden}
+.manifesto-image img{transition:transform .8s ease}
+.manifesto:hover .manifesto-image img{transform:scale(1.025)}
+.manifesto-copy{max-width:650px}
+.underlined-button{border-color:#a7a299;transition:color .2s ease,border-color .2s ease,gap .2s ease}
+.underlined-button:hover{color:var(--accent);border-color:var(--accent);gap:22px}
+.newsletter{background:#eeece6}
+.newsletter form{transition:border-color .2s ease}
+.newsletter form:focus-within{border-color:var(--accent)}
+.newsletter form button{transition:color .2s ease}
+.newsletter form button:hover{color:var(--accent)}
+.newsletter-message{font-size:10px;margin:12px auto;max-width:390px}
+.newsletter-message.error{color:#a13f35}.newsletter-message.success{color:#476b50}
+
+
+
+/* 09 — footer details */
+.footer-top>div:not(:first-child) button{transition:color .2s ease,transform .2s ease}
+.footer-top>div:not(:first-child) button:hover{color:#fff;transform:translateX(3px)}
+.footer-bottom button{transition:color .2s ease}
+.footer-bottom button:hover{color:#fff}
+.footer-logo{font-size:27px}
+
+
+
+/* 10 — responsive and accessibility finishing */
+@media(max-width:900px){.site-header{top:0}.hero-copy{max-width:75%}.intro-strip{gap:20px}.intro-strip p{max-width:440px;line-height:1.35}}
+@media(max-width:640px){.site-header{position:sticky;top:0}.hero-shade{background:linear-gradient(90deg,rgba(20,20,18,.58),rgba(20,20,18,.18))}.hero-caption{font-size:7px}.category-tile strong{font-size:20px}.section-heading{align-items:flex-end;gap:12px}.section-subtitle{max-width:260px;line-height:1.6}.product-meta{align-items:flex-start}.product-meta h3{line-height:1.5}.footer-bottom span{font-size:7px}}
+@media(hover:none){.quick-view{opacity:1;transform:none}.category-tile:hover img,.product-card:hover .product-image img{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
