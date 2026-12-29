@@ -2,7 +2,7 @@
 
 ## Setup
 
-1. Install Node.js (18 or newer) and MongoDB Atlas or a local MongoDB instance.
+1. Install Node.js 18 or newer and MongoDB Atlas or a local MongoDB instance.
 2. From this directory, install dependencies:
 
 ```bash
@@ -17,6 +17,16 @@ npm run dev
 ```
 
 The API listens on port `5000` by default.
+
+## Tests
+
+Run the automated validation tests from this directory:
+
+```bash
+npm test
+```
+
+The test suite uses Node.js's built-in test runner and does not require a running MongoDB instance. It covers email normalization, accepted email formats, malformed addresses, and local-part/domain length boundaries.
 
 ## Endpoints
 
